@@ -1,17 +1,17 @@
-name: 'Release a plugin'
+name: 'Release plugins'
 
-# Releases one plugin, by hand. Without "publish" it is a dry run that changes nothing.
-# See docs/release.md.
+# Releases one or more plugins together, by hand. Without "publish" it is a dry run that changes
+# nothing. See docs/release.md.
 
 on:
   workflow_dispatch:
     inputs:
-      plugin:
-        description: 'Plugin directory under plugins/, e.g. dc23-portfolio'
+      plugins:
+        description: 'Plugin directories under plugins/, separated by spaces, or "all"'
         required: true
         type: string
       increment:
-        description: 'Version increment, or "none" to (re)publish the current version'
+        description: 'Version increment for every plugin, or "none" to (re)publish the current versions'
         required: true
         type: choice
         options:
@@ -21,7 +21,7 @@ on:
           - 'none'
         default: 'patch'
       publish:
-        description: 'Publish to the distribution repository (unticked = dry run)'
+        description: 'Publish to the distribution repositories (unticked = dry run)'
         required: false
         type: boolean
         default: false
@@ -29,55 +29,61 @@ on:
 permissions:
   contents: read
 
+# Every release moves main, so releases wait for each other instead of racing.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  plugin:
-    name: 'Plugin'
+  plugins:
+    name: 'Plugins'
     runs-on: ubuntu-latest
     outputs:
-      slug: ${{ steps.slug.outputs.slug }}
+      slugs: ${{ steps.plan.outputs.slugs }}
+      node: ${{ steps.plan.outputs.node }}
 
     steps:
       - name: 'Checkout'
         uses: actions/checkout@v7
 
-      - name: 'Clean up and check the plugin name'
-        id: slug
+      - name: 'Setup Node'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 'Plan the release'
+        id: plan
         env:
-          INPUT: ${{ inputs.plugin }}
+          INPUT: ${{ inputs.plugins }}
         run: |
-          # Strip whitespace that keyboards add (for example after autocompletion).
-          SLUG="$(printf '%s' "$INPUT" | tr -d '[:space:]')"
-          if ! printf '%s' "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]*$' || [ ! -f "plugins/$SLUG/$SLUG.php" ]; then
-            echo "::error::'$INPUT' is not a plugin directory. Available: $(ls plugins | tr '\n' ' ')"
-            exit 1
-          fi
-          echo "Plugin: $SLUG"
-          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          SLUGS="$(node tools/release-plan.mjs $INPUT)"
+          # One release job builds every plugin, so it runs the newest Node any of them asks for.
+          NODE="$(node -p "Math.max( ...$SLUGS.map( ( slug ) => parseInt( require( 'fs' ).readFileSync( 'plugins/' + slug + '/.nvmrc', 'utf8' ).replace( /^v/, '' ) ) ) )")"
+          echo "Publishing order: $SLUGS"
+          echo "Node: $NODE"
+          echo "slugs=$SLUGS" >> "$GITHUB_OUTPUT"
+          echo "node=$NODE" >> "$GITHUB_OUTPUT"
 
   checks:
     name: 'Checks'
-    needs: plugin
+    needs: plugins
     uses: ./.github/workflows/ci.yml
     secrets: inherit
     with:
-      plugins: '["${{ needs.plugin.outputs.slug }}"]'
+      plugins: ${{ needs.plugins.outputs.slugs }}
 
   release:
-    name: '${{ inputs.publish && ''Release'' || ''Dry run'' }} ${{ needs.plugin.outputs.slug }} (${{ inputs.increment }})'
-    needs: [ plugin, checks ]
+    name: '${{ inputs.publish && ''Release'' || ''Dry run'' }} (${{ inputs.increment }})'
+    needs: [ plugins, checks ]
     runs-on: ubuntu-latest
-    concurrency:
-      group: release-${{ needs.plugin.outputs.slug }}
-      cancel-in-progress: false
     # The environment holds DIST_REPOS_TOKEN and can require an approval before publishing.
     environment: ${{ inputs.publish && 'release' || 'release-dry-run' }}
     permissions:
       contents: write
 
     env:
-      PLUGIN: ${{ needs.plugin.outputs.slug }}
+      PLUGINS: ${{ join( fromJSON( needs.plugins.outputs.slugs ), ' ' ) }}
       INCREMENT: ${{ inputs.increment }}
-      PUBLISH: ${{ inputs.publish }}
 
     steps:
       - name: 'Checkout main'
@@ -86,15 +92,16 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: 'Check the plugin directory'
+      - name: 'Check the branch'
         run: |
           test "$GITHUB_REF" = "refs/heads/main" || { echo "::error::Start releases from main (this run uses $GITHUB_REF)."; exit 1; }
-          test -f "plugins/$PLUGIN/$PLUGIN.php" || { echo "::error::plugins/$PLUGIN/$PLUGIN.php not found"; exit 1; }
+          echo "RELEASES=$RUNNER_TEMP/releases.txt" >> "$GITHUB_ENV"
+          echo "PUBLISHED=$RUNNER_TEMP/published.txt" >> "$GITHUB_ENV"
 
       - name: 'Setup Node'
         uses: actions/setup-node@v7
         with:
-          node-version-file: plugins/${{ needs.plugin.outputs.slug }}/.nvmrc
+          node-version: ${{ needs.plugins.outputs.node }}
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
@@ -107,53 +114,91 @@ jobs:
           git config --global user.name "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
 
-      - name: 'Bump the version'
-        working-directory: plugins/${{ needs.plugin.outputs.slug }}
+      - name: 'Bump the versions'
         run: |
-          if [ "$INCREMENT" != "none" ]; then
-            # Runs the plugin's own "version" script, which updates the plugin header and readme.txt.
-            npm version "$INCREMENT" --no-git-tag-version
-          fi
-          VERSION="$(node -p 'require("./package.json").version')"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "Version: $VERSION"
+          : > "$RELEASES"
+          for PLUGIN in $PLUGINS; do
+            if [ "$INCREMENT" != "none" ]; then
+              # Runs the plugin's own "version" script, which updates the plugin header and readme.txt.
+              ( cd "plugins/$PLUGIN" && npm version "$INCREMENT" --no-git-tag-version > /dev/null )
+            fi
+            VERSION="$(node -p "require( './plugins/$PLUGIN/package.json' ).version")"
+            echo "$PLUGIN $VERSION" >> "$RELEASES"
+            echo "$PLUGIN: $VERSION"
+          done
 
-      - name: 'Commit the version bump'
+      - name: 'Commit the version bumps'
         if: ${{ inputs.increment != 'none' }}
         run: |
-          if git ls-remote --exit-code --tags origin "refs/tags/$PLUGIN@$VERSION" > /dev/null; then
-            echo "::error::Tag $PLUGIN@$VERSION already exists in the monorepo."
-            exit 1
-          fi
-          git add "plugins/$PLUGIN"
-          git commit -m "Release $PLUGIN $VERSION"
-          git tag -a "$PLUGIN@$VERSION" -m "$PLUGIN $VERSION"
+          TITLE=""
+          while read -r PLUGIN VERSION; do
+            if git ls-remote --exit-code --tags origin "refs/tags/$PLUGIN@$VERSION" > /dev/null; then
+              echo "::error::Tag $PLUGIN@$VERSION already exists in the monorepo."
+              exit 1
+            fi
+            TITLE="${TITLE:+$TITLE, }$PLUGIN $VERSION"
+          done < "$RELEASES"
+          git add plugins
+          git commit -m "Release $TITLE"
+          while read -r PLUGIN VERSION; do
+            git tag -a "$PLUGIN@$VERSION" -m "$PLUGIN $VERSION"
+          done < "$RELEASES"
           git show --stat HEAD
 
       - name: 'Build and validate'
-        run: node tools/build-plugin.mjs "$PLUGIN"
+        run: |
+          for PLUGIN in $PLUGINS; do
+            node tools/build-plugin.mjs "$PLUGIN"
+          done
 
-      - name: 'Archive the build'
+      - name: 'Archive the builds'
         uses: actions/upload-artifact@v7
         with:
-          name: '${{ needs.plugin.outputs.slug }}-${{ env.VERSION }}'
-          path: |
-            dist/${{ needs.plugin.outputs.slug }}.zip
-            dist/${{ needs.plugin.outputs.slug }}/
+          name: 'release-${{ github.run_id }}'
+          path: dist/
           include-hidden-files: true
 
       - name: 'Dry run: what would be published'
         if: ${{ ! inputs.publish }}
-        run: node tools/publish-plugin.mjs "$PLUGIN" --dry-run
+        run: |
+          for PLUGIN in $PLUGINS; do
+            node tools/publish-plugin.mjs "$PLUGIN" --dry-run
+          done
 
-      - name: 'Push the version bump to the monorepo'
+      - name: 'Push the version bumps to the monorepo'
         if: ${{ inputs.publish && inputs.increment != 'none' }}
-        run: git push --atomic origin HEAD:refs/heads/main "refs/tags/$PLUGIN@$VERSION"
+        run: |
+          git push --atomic origin HEAD:refs/heads/main $( while read -r PLUGIN VERSION; do echo "refs/tags/$PLUGIN@$VERSION"; done < "$RELEASES" )
 
-      - name: 'Publish to the distribution repository'
+      - name: 'Publish to the distribution repositories'
         if: ${{ inputs.publish }}
         env:
           DIST_REPOS_TOKEN: ${{ secrets.DIST_REPOS_TOKEN }}
         run: |
           export MONOREPO_SHA="$(git rev-parse HEAD)"
-          node tools/publish-plugin.mjs "$PLUGIN"
+          : > "$PUBLISHED"
+          for PLUGIN in $PLUGINS; do
+            node tools/publish-plugin.mjs "$PLUGIN"
+            echo "$PLUGIN" >> "$PUBLISHED"
+          done
+
+      - name: 'Summary'
+        if: ${{ always() }}
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          test -f "$RELEASES" || exit 0
+          {
+            echo "| Plugin | Version | Result |"
+            echo "|---|---|---|"
+            while read -r PLUGIN VERSION; do
+              if [ "$PUBLISH" != "true" ]; then
+                RESULT="dry run"
+              elif grep -qx "$PLUGIN" "$PUBLISHED" 2> /dev/null; then
+                RESULT="[released](https://github.com/d-claassen/$PLUGIN/releases/tag/v$VERSION)"
+              else
+                RESULT="**not published**"
+              fi
+              echo "| $PLUGIN | $VERSION | $RESULT |"
+            done < "$RELEASES"
+          } >> "$GITHUB_STEP_SUMMARY"
