@@ -127,6 +127,9 @@ jobs:
             echo "$PLUGIN: $VERSION"
           done
 
+      - name: 'Check the plugins still accept each other'
+        run: node tools/check-composer-rules.mjs
+
       - name: 'Commit the version bumps'
         if: ${{ inputs.increment != 'none' }}
         run: |

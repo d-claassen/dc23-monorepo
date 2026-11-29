@@ -48,7 +48,9 @@ Actions → **Release plugins** → Run workflow, from `main`:
 
 Then run it again with **publish** ticked. The run's summary lists every plugin with its version and release.
 
-The order of the plugins in the input does not matter. A plugin is published before the plugins it refuses newer versions of (its Composer `conflict`), and after the plugins it needs (its Composer `require`), so Composer users never meet a combination that the published rules reject on the way. Plugins with different increments need separate runs. Runs wait for each other, because each one moves `main`.
+The order of the plugins in the input does not matter. A plugin is published before the plugins it refuses newer versions of (its Composer `conflict`), and after the plugins it needs (its Composer `require`), so Composer users never meet a combination that the published rules reject on the way. Before anything is pushed, the run checks the new versions against every plugin's published Composer rules and stops if one would reject them. For example, a new excessive-schema minor release while tea still refuses it. Move that rule on `main` first, and release that plugin in the same run.
+
+Plugins with different increments need separate runs. Runs wait for each other, because each one moves `main`.
 
 ## What can go wrong, and how to recover
 
