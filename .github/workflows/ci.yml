@@ -164,13 +164,13 @@ jobs:
         plugin: ${{ fromJSON( needs.affected.outputs.plugins ) }}
         env:
           # Stable PHP, WP, and deps.
-          - { php: '8.2', wp: '7.1', deps: 'locked' }
           - { php: '8.3', wp: '7.1', deps: 'locked' }
           - { php: '8.4', wp: '7.1', deps: 'locked' }
+          - { php: '8.5', wp: '7.1', deps: 'locked' }
           # Lowest PHP, WP, and deps.
           - { php: '8.2', wp: '6.8', deps: 'lowest' }
           # Unstable latest PHP and WP.
-          - { php: '8.5', wp: 'master', deps: 'highest' }
+          - { php: '8.6', wp: 'master', deps: 'highest' }
 
     # Allow builds to fail on as-of-yet unreleased WordPress versions.
     continue-on-error: ${{ matrix.env.wp == 'master' }}
