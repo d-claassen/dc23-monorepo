@@ -3,7 +3,7 @@
  * Plugin Name:       DC23 Portfolio
  * Description:       A plugin to help list your portfolio.
  * Requires at least: 6.8
- * Requires PHP:      7.2
+ * Requires PHP:      8.2
  * Requires Plugins:  wordpress-seo
  * Version:           0.5.0
  * Author:            The WordPress Contributors

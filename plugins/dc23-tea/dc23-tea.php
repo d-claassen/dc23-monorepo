@@ -3,7 +3,7 @@
  * Plugin Name:       The Event Attendee
  * Description:       A plugin to help list the events you attend(ed).
  * Requires at least: 6.8
- * Requires PHP:      7.2
+ * Requires PHP:      8.2
  * Requires Plugins:  wordpress-seo, the-events-calendar
  * Version:           0.13.0
  * Author:            The WordPress Contributors
