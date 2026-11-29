@@ -5,7 +5,7 @@
  * Requires at least: 6.8
  * Requires PHP:      8.2
  * Requires Plugins:  wordpress-seo
- * Version:           0.6.0
+ * Version:           0.7.0
  * Author:            Dennis Claassen
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
