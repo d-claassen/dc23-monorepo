@@ -177,6 +177,7 @@ jobs:
 
     env:
       WP_ENV_CORE: ${{ format( 'WordPress/WordPress#{0}', matrix.env.wp ) }}
+      WP_ENV_PHP_VERSION: ${{ matrix.env.php }}
 
     defaults:
       run:
