@@ -165,12 +165,12 @@ jobs:
         env:
           # Stable PHP, WP, and deps.
           - { php: '8.3', wp: '7.1', deps: 'locked' }
-          - { php: '8.4', wp: '7.1', deps: 'locked' }
+          - { php: '8.4', wp: '7.1', deps: 'locked', coverage: true }
           - { php: '8.5', wp: '7.1', deps: 'locked' }
           # Lowest PHP, WP, and deps.
           - { php: '8.2', wp: '6.8', deps: 'lowest' }
           # Unstable latest PHP and WP.
-          - { php: '8.5', wp: 'master', deps: 'highest' }
+          - { php: '8.6', wp: 'master', deps: 'highest' }
 
     # Allow builds to fail on as-of-yet unreleased WordPress versions.
     continue-on-error: ${{ matrix.env.wp == 'master' }}
@@ -225,8 +225,11 @@ jobs:
       - name: NPM build
         run: npm run-script --if-present build
 
+      # Only the coverage row needs Xdebug; the other rows stay free of it and of how it is installed.
       - name: Install WordPress and start the server
-        run: npm run wp-env start -- --xdebug=coverage || npm run wp-env start -- --xdebug=coverage
+        env:
+          XDEBUG: ${{ matrix.env.coverage && '--xdebug=coverage' || '' }}
+        run: npm run wp-env start -- $XDEBUG || npm run wp-env start -- $XDEBUG
 
       - name: 'Debug wp-env'
         run: |
@@ -243,7 +246,20 @@ jobs:
           fi
 
       - name: Run PHPUnit tests
-        run: npm run wp-env run -- --env-cwd='wp-content/plugins/${{ matrix.plugin }}' tests-wordpress composer test -- -- --coverage-text --display-errors --display-warnings
+        env:
+          COVERAGE: ${{ matrix.env.coverage && '--coverage-clover=artifacts/coverage/clover.xml --coverage-html=artifacts/coverage/html' || '' }}
+        run: npm run wp-env run -- --env-cwd='wp-content/plugins/${{ matrix.plugin }}' tests-wordpress composer test -- -- $COVERAGE --display-errors --display-warnings
+
+      - name: 'Coverage summary'
+        if: ${{ matrix.env.coverage }}
+        run: node ../../tools/coverage-summary.mjs '${{ matrix.plugin }}' artifacts/coverage/clover.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 'Archive coverage report'
+        if: ${{ matrix.env.coverage }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'coverage-${{ matrix.plugin }}'
+          path: 'plugins/${{ matrix.plugin }}/artifacts/coverage/html'
 
       - name: 'Archive test artifacts'
         uses: actions/upload-artifact@v7
