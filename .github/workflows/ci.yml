@@ -170,7 +170,7 @@ jobs:
           # Lowest PHP, WP, and deps.
           - { php: '8.2', wp: '6.8', deps: 'lowest' }
           # Unstable latest PHP and WP.
-          - { php: '8.5', wp: 'master', deps: 'highest' }
+          - { php: '8.6', wp: 'master', deps: 'highest' }
 
     # Allow builds to fail on as-of-yet unreleased WordPress versions.
     continue-on-error: ${{ matrix.env.wp == 'master' }}
