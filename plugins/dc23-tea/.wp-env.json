@@ -3,11 +3,13 @@
 	"core": null,
 	"plugins": [
 		"./vendor/wpackagist/wordpress-seo",
-		"./vendor/wpackagist/the-events-calendar",
-		".",
-		"./vendor/wpackagist/dc23-excessive-schema"
+		"./vendor/wpackagist/the-events-calendar"
 	],
+	"mappings": {
+		"wp-content/plugins/dc23-tea": ".",
+		"wp-content/plugins/dc23-excessive-schema": "./vendor/wpackagist/dc23-excessive-schema"
+	},
 	"lifecycleScripts": {
-		"afterStart": "npx wp-env run cli wp plugin activate dc23-tea --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-tea --skip-plugins"
+		"afterStart": "npx wp-env run cli wp plugin activate dc23-tea dc23-excessive-schema --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-tea dc23-excessive-schema --skip-plugins"
 	}
 }

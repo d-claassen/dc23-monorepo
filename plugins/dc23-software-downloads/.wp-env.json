@@ -3,12 +3,14 @@
   "core": null,
   "plugins": [
     "./vendor/wpackagist/easy-digital-downloads",
-    "./vendor/yoast/wordpress-seo",
-    ".",
-    "./vendor/yoast/wordpress-seo-premium",
-    "./vendor/wpackagist/dc23-excessive-schema"
+    "./vendor/yoast/wordpress-seo"
   ],
+  "mappings": {
+    "wp-content/plugins/dc23-software-downloads": ".",
+    "wp-content/plugins/wordpress-seo-premium": "./vendor/yoast/wordpress-seo-premium",
+    "wp-content/plugins/dc23-excessive-schema": "./vendor/wpackagist/dc23-excessive-schema"
+  },
   "lifecycleScripts": {
-    "afterStart": "npx wp-env run cli wp plugin activate dc23-software-downloads --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-software-downloads --skip-plugins"
+    "afterStart": "npx wp-env run cli wp plugin activate dc23-software-downloads wordpress-seo-premium dc23-excessive-schema --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-software-downloads wordpress-seo-premium dc23-excessive-schema --skip-plugins"
   }
 }
