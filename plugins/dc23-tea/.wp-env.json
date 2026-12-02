@@ -4,7 +4,10 @@
 	"plugins": [
 		"./vendor/wpackagist/wordpress-seo",
 		"./vendor/wpackagist/the-events-calendar",
-        ".",
-        "./vendor/wpackagist/dc23-excessive-schema"
-	]
+		".",
+		"./vendor/wpackagist/dc23-excessive-schema"
+	],
+	"lifecycleScripts": {
+		"afterStart": "npx wp-env run cli wp plugin activate dc23-tea --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-tea --skip-plugins"
+	}
 }
