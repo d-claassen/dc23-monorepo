@@ -19,10 +19,6 @@
   "bugs": {
     "url": "https://github.com/d-claassen/dc23-excessive-schema/issues"
   },
-  "engines": {
-    "node": ">=22.0.0",
-    "npm": ">=10.0.0"
-  },
   "files": [
     "readme.*",
     "dc23-excessive-schema.php",
