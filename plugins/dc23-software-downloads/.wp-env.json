@@ -11,6 +11,6 @@
     "wp-content/plugins/dc23-excessive-schema": "./vendor/wpackagist/dc23-excessive-schema"
   },
   "lifecycleScripts": {
-    "afterStart": "npx wp-env run cli wp plugin activate dc23-software-downloads wordpress-seo-premium dc23-excessive-schema --skip-plugins && npx wp-env run tests-cli wp plugin activate dc23-software-downloads wordpress-seo-premium dc23-excessive-schema --skip-plugins"
+    "afterStart": "npx wp-env run cli wp plugin activate dc23-software-downloads && npx wp-env run cli wp plugin activate wordpress-seo-premium && npx wp-env run cli wp plugin activate dc23-excessive-schema && npx wp-env run tests-cli wp plugin activate dc23-software-downloads && npx wp-env run tests-cli wp plugin activate wordpress-seo-premium && npx wp-env run tests-cli wp plugin activate dc23-excessive-schema"
   }
 }
