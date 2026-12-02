@@ -251,6 +251,13 @@ jobs:
           echo "::group::Plugins WordPress loads, without excessive-schema"
           npm run wp-env run -- tests-cli wp eval --skip-plugins=dc23-excessive-schema 'print_r( array_map( "basename", wp_get_active_and_valid_plugins() ) ); var_dump( did_action( "plugins_loaded" ) ); foreach ( [ "Composer\\Autoload\\ClassLoader", "DC23\\ExcessiveSchema\\Integrations\\Main_Entity_Registration" ] as $c ) { echo $c, ": ", var_export( class_exists( $c ), true ), "\n"; } print_r( array_map( fn( $l ) => is_array( $l ) && is_object( $l[0] ) ? get_class( $l[0] ) : ( is_string( $l ) ? $l : gettype( $l ) ), spl_autoload_functions() ) );'
           echo "::endgroup::"
+          echo "::group::Reproduce wp-env's activation: excessive-schema inactive, plugin under test inactive"
+          npm run wp-env run -- tests-cli wp plugin deactivate dc23-excessive-schema '${{ matrix.plugin }}' --skip-plugins
+          npm run wp-env run -- tests-cli wp plugin activate '${{ matrix.plugin }}' --debug; echo "exit $?"
+          npm run wp-env run -- tests-cli wp plugin list --skip-plugins
+          npm run wp-env run -- tests-cli wp plugin deactivate '${{ matrix.plugin }}' --skip-plugins
+          npm run wp-env run -- tests-cli wp plugin activate dc23-excessive-schema --skip-plugins
+          echo "::endgroup::"
           echo "::group::Activate the plugin under test, with excessive-schema loaded"
           npm run wp-env run -- tests-cli wp plugin activate '${{ matrix.plugin }}' --debug=bootstrap; echo "exit $?"
           echo "::endgroup::"
