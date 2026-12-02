@@ -229,7 +229,7 @@ jobs:
       - name: Install WordPress and start the server
         env:
           XDEBUG: ${{ matrix.env.coverage && '--xdebug=coverage' || '' }}
-        run: npm run wp-env start -- $XDEBUG || npm run wp-env start -- $XDEBUG
+        run: npm run wp-env start -- $XDEBUG --debug || npm run wp-env start -- $XDEBUG --debug
 
       - name: 'Debug wp-env'
         continue-on-error: true
@@ -250,6 +250,13 @@ jobs:
           echo "::group::Active plugins option"; npm run wp-env run -- tests-cli wp option get active_plugins --skip-plugins --format=json; echo "::endgroup::"
           echo "::group::Plugins WordPress loads, without excessive-schema"
           npm run wp-env run -- tests-cli wp eval --skip-plugins=dc23-excessive-schema 'print_r( array_map( "basename", wp_get_active_and_valid_plugins() ) ); var_dump( did_action( "plugins_loaded" ) ); foreach ( [ "Composer\\Autoload\\ClassLoader", "DC23\\ExcessiveSchema\\Integrations\\Main_Entity_Registration" ] as $c ) { echo $c, ": ", var_export( class_exists( $c ), true ), "\n"; } print_r( array_map( fn( $l ) => is_array( $l ) && is_object( $l[0] ) ? get_class( $l[0] ) : ( is_string( $l ) ? $l : gettype( $l ) ), spl_autoload_functions() ) );'
+          echo "::endgroup::"
+          echo "::group::Activate the plugin under test, with excessive-schema loaded"
+          npm run wp-env run -- tests-cli wp plugin activate '${{ matrix.plugin }}' --debug=bootstrap; echo "exit $?"
+          echo "::endgroup::"
+          echo "::group::Activate the plugin under test, without loading excessive-schema"
+          npm run wp-env run -- tests-cli wp plugin activate '${{ matrix.plugin }}' --skip-plugins=dc23-excessive-schema; echo "exit $?"
+          npm run wp-env run -- tests-cli wp plugin list --skip-plugins
           echo "::endgroup::"
           echo "::group::The same page through the web server (no WP-CLI)"
           curl -s -o /dev/null -w "HTTP %{http_code}\n" http://localhost:8889/
