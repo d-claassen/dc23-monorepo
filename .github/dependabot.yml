@@ -1,5 +1,15 @@
-# Each plugin is listed under its own directory. Phase 6 consolidates the groups across plugins.
+# Development tooling never reaches sites, and its packages depend on each other: they are updated
+# together, for all plugins, in one weekly pull request. The plugins the tests run against are
+# compatibility signals, so they stay out of that pull request.
 version: 2
+
+multi-ecosystem-groups:
+  tooling:
+    schedule:
+      interval: "weekly"
+    assignees:
+      - d-claassen
+
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -15,18 +25,9 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
-    schedule:
-      interval: "weekly"
-    assignees:
-      - d-claassen
-    groups:
-      wordpress:
-        applies-to: version-updates
-        update-types:
-          - "minor"
-          - "patch"
-        patterns:
-          - "@wordpress/*"
+    multi-ecosystem-group: "tooling"
+    patterns:
+      - "*"
 
   - package-ecosystem: "composer"
     directories:
@@ -35,37 +36,18 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
-    schedule:
-      interval: "weekly"
-    assignees:
-      - d-claassen
+    multi-ecosystem-group: "tooling"
+    patterns:
+      - "antecedent/*"
+      - "brain/*"
+      - "composer/installers"
+      - "mockery/*"
+      - "phpstan/*"
+      - "phpunit/*"
+      - "szepeviktor/*"
+      - "yoast/phpunit-polyfills"
+      - "yoast/yoastcs"
     versioning-strategy: widen
     allow:
       - dependency-name: "*"
         dependency-type: "all"
-    groups:
-      unit-tests:
-        patterns:
-          - "phpunit/*"
-          - "php-stubs/*"
-          - "brain/*"
-          - "antecedent/*"
-      static-analysis:
-        patterns:
-          - "nikic/php-parser"
-          - "phpstan/*"
-          - "szepeviktor/phpstan-wordpress"
-      code-style:
-        patterns:
-          - "yoast/yoastcs"
-          - "phpcsstandards/*"
-          - "phpcompatibility/*"
-          - "wp-coding-standards/*"
-          - "squizlabs/*"
-          - "slevomat/*"
-          - "automattic/vipwpcs"
-          - "dealerdirect/phpcodesniffer-composer-installer"
-      wp-compatibility:
-        patterns:
-          - "yoast/*"
-          - "wpackagist-plugin/*"
