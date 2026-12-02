@@ -232,11 +232,29 @@ jobs:
         run: npm run wp-env start -- $XDEBUG || npm run wp-env start -- $XDEBUG
 
       - name: 'Debug wp-env'
+        continue-on-error: true
         run: |
           docker ps -a
           npm run wp-env run -- tests-wordpress php -- --version
           npm run wp-env run -- tests-cli wp core version
           npm run wp-env run -- tests-cli wp plugin list
+
+      # TEMPORARY: find out why plugins that load another plugin's classes fail under WP-CLI 3.
+      - name: 'Diagnose WP-CLI'
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          set +e
+          echo "::group::WP-CLI version"; npm run wp-env run -- tests-cli wp cli version; echo "::endgroup::"
+          echo "::group::Plugin list without loading plugins"; npm run wp-env run -- tests-cli wp plugin list --skip-plugins; echo "::endgroup::"
+          echo "::group::Active plugins option"; npm run wp-env run -- tests-cli wp option get active_plugins --skip-plugins --format=json; echo "::endgroup::"
+          echo "::group::Plugins WordPress loads, without excessive-schema"
+          npm run wp-env run -- tests-cli wp eval --skip-plugins=dc23-excessive-schema 'print_r( array_map( "basename", wp_get_active_and_valid_plugins() ) ); var_dump( did_action( "plugins_loaded" ) ); foreach ( [ "Composer\\Autoload\\ClassLoader", "DC23\\ExcessiveSchema\\Integrations\\Main_Entity_Registration" ] as $c ) { echo $c, ": ", var_export( class_exists( $c ), true ), "\n"; } print_r( array_map( fn( $l ) => is_array( $l ) && is_object( $l[0] ) ? get_class( $l[0] ) : ( is_string( $l ) ? $l : gettype( $l ) ), spl_autoload_functions() ) );'
+          echo "::endgroup::"
+          echo "::group::The same page through the web server (no WP-CLI)"
+          curl -s -o /dev/null -w "HTTP %{http_code}\n" http://localhost:8889/
+          curl -s http://localhost:8889/ | grep -iE "fatal|critical error" | head -3
+          echo "::endgroup::"
 
       - name: 'End-to-end tests'
         run: |
