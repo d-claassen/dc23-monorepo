@@ -3,14 +3,12 @@
   "core": null,
   "plugins": [
     "./vendor/wpackagist/easy-digital-downloads",
-    "./vendor/yoast/wordpress-seo"
+    "./vendor/yoast/wordpress-seo",
+    ".",
+    "./vendor/yoast/wordpress-seo-premium",
+    "./vendor/wpackagist/dc23-excessive-schema"
   ],
   "mappings": {
-    "wp-content/plugins/dc23-software-downloads": ".",
-    "wp-content/plugins/wordpress-seo-premium": "./vendor/yoast/wordpress-seo-premium",
-    "wp-content/plugins/dc23-excessive-schema": "./vendor/wpackagist/dc23-excessive-schema"
-  },
-  "lifecycleScripts": {
-    "afterStart": "npx wp-env run tests-cli wp db query \"SELECT option_value FROM wp_options WHERE option_name='active_plugins'\" >&2 ; npx wp-env run tests-cli wp plugin list --fields=name,status,file --skip-plugins >&2 ; npx wp-env run tests-cli wp eval 'WP_Plugin_Dependencies::initialize(); var_dump( WP_Plugin_Dependencies::get_dependency_filepath( \"wordpress-seo\" ), is_plugin_active( \"wordpress-seo/wp-seo.php\" ), WP_Plugin_Dependencies::has_unmet_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ), WP_Plugin_Dependencies::get_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ) );' >&2 ; npx wp-env run tests-cli wp plugin activate dc23-software-downloads --debug >&2 ; false"
+    "wp-cli.yml": "../../tools/wp-env/wp-cli.yml"
   }
 }

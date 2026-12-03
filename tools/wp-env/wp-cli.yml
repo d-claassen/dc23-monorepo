@@ -1,0 +1,9 @@
+# WP-CLI settings for the wp-env test sites.
+
+# Plugin commands run outside the dashboard, so a plugin that greets new users there cannot end
+# a command before it has done its work.
+context: cli
+
+# Kept from the settings wp-env would write itself.
+apache_modules:
+  - mod_rewrite
