@@ -11,6 +11,6 @@
     "wp-content/plugins/dc23-excessive-schema": "./vendor/wpackagist/dc23-excessive-schema"
   },
   "lifecycleScripts": {
-    "afterStart": "npx wp-env run tests-cli wp db query \"SELECT option_value FROM wp_options WHERE option_name='active_plugins'\" ; npx wp-env run tests-cli wp plugin list --fields=name,status,file --skip-plugins ; npx wp-env run tests-cli wp eval 'WP_Plugin_Dependencies::initialize(); var_dump( WP_Plugin_Dependencies::get_dependency_filepath( \"wordpress-seo\" ), is_plugin_active( \"wordpress-seo/wp-seo.php\" ), WP_Plugin_Dependencies::has_unmet_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ), WP_Plugin_Dependencies::get_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ) );' ; npx wp-env run tests-cli wp plugin activate dc23-software-downloads --debug ; false"
+    "afterStart": "npx wp-env run tests-cli wp db query \"SELECT option_value FROM wp_options WHERE option_name='active_plugins'\" >&2 ; npx wp-env run tests-cli wp plugin list --fields=name,status,file --skip-plugins >&2 ; npx wp-env run tests-cli wp eval 'WP_Plugin_Dependencies::initialize(); var_dump( WP_Plugin_Dependencies::get_dependency_filepath( \"wordpress-seo\" ), is_plugin_active( \"wordpress-seo/wp-seo.php\" ), WP_Plugin_Dependencies::has_unmet_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ), WP_Plugin_Dependencies::get_dependencies( \"dc23-software-downloads/dc23-software-downloads.php\" ) );' >&2 ; npx wp-env run tests-cli wp plugin activate dc23-software-downloads --debug >&2 ; false"
   }
 }
