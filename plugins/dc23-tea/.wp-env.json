@@ -6,5 +6,8 @@
 		"./vendor/wpackagist/the-events-calendar",
         ".",
         "./vendor/wpackagist/dc23-excessive-schema"
-	]
+	],
+	"mappings": {
+		"wp-cli.yml": "../../tools/wp-env/wp-cli.yml"
+	}
 }
