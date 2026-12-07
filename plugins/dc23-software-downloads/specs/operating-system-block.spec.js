@@ -79,12 +79,12 @@ test.describe( 'Block "Application category"', () => {
 			postType: 'download',
 			status: 'publish',
 		} );
-		editor.insertBlock({name: 'dc23-software-downloads/application-category'});
+		await editor.insertBlock({name: 'dc23-software-downloads/application-category'});
 
 		// When the value is set in sidebar
 		await editor.openDocumentSettingsSidebar();
 
-			page
+			await page
 				.getByRole( 'region', { name: 'Editor settings' } )
 				.getByRole( 'tab', { selected: false } )
 				.click();
@@ -113,7 +113,7 @@ test.describe( 'Block "Application category"', () => {
 		await editor.insertBlock({ name: 'dc23-software-downloads/application-category' });
 		await editor.openDocumentSettingsSidebar();
 
-			page
+			await page
 				.getByRole( 'region', { name: 'Editor settings' } )
 				.getByRole( 'tab', { selected: false } )
 				.click();
