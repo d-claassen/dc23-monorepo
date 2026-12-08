@@ -1,7 +1,7 @@
-# Development tooling never reaches sites, and its packages depend on each other: they are updated
-# together, for all plugins, in one weekly pull request. The plugins the tests run against are
-# compatibility signals, so they stay out of that pull request; plugins that must match each other
-# move together.
+# Development tooling never reaches sites, and its packages depend on each other: per package
+# manager, it is updated together, for all plugins, in one weekly pull request. The plugins the
+# tests run against are compatibility signals, so they stay out of that pull request; plugins that
+# must match each other move together.
 version: 2
 
 # Premium plugins the tests run against come from a private registry.
@@ -11,13 +11,6 @@ registries:
     url: https://my.yoast.com/packages/
     username: token
     password: ${{secrets.MYYOAST_TOKEN}}
-
-multi-ecosystem-groups:
-  tooling:
-    schedule:
-      interval: "weekly"
-    assignees:
-      - d-claassen
 
 updates:
   - package-ecosystem: "github-actions"
@@ -34,9 +27,14 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
-    multi-ecosystem-group: "tooling"
-    patterns:
-      - "*"
+    schedule:
+      interval: "weekly"
+    assignees:
+      - d-claassen
+    groups:
+      tooling:
+        patterns:
+          - "*"
 
   - package-ecosystem: "composer"
     directories:
@@ -45,27 +43,28 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
-    multi-ecosystem-group: "tooling"
-    patterns:
-      - "antecedent/*"
-      - "brain/*"
-      - "composer/installers"
-      - "fakerphp/*"
-      - "mockery/*"
-      - "phpstan/*"
-      - "phpunit/*"
-      - "symfony/*"
-      - "szepeviktor/*"
-      - "yoast/phpunit-polyfills"
-      - "yoast/yoastcs"
+    schedule:
+      interval: "weekly"
+    assignees:
+      - d-claassen
     versioning-strategy: widen
     registries:
       - my-yoast
-    groups:
-      yoast-seo:
-        patterns:
-          - "yoast/wordpress-seo"
-          - "yoast/wordpress-seo-premium"
     allow:
       - dependency-name: "*"
         dependency-type: "all"
+    ignore:
+      # Plugins from this repository are always tested at their current state.
+      - dependency-name: "d-claassen/*"
+    groups:
+      yoast-seo:
+        patterns:
+          - "wpackagist-plugin/wordpress-seo"
+          - "yoast/wordpress-seo"
+          - "yoast/wordpress-seo-premium"
+      tooling:
+        patterns:
+          - "*"
+        # Other plugins the tests run against each get a pull request of their own.
+        exclude-patterns:
+          - "wpackagist-plugin/*"
