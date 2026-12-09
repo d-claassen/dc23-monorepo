@@ -130,6 +130,13 @@ jobs:
         continue-on-error: true
         run: 'composer phpcs'
 
+      # Plugins that configure static analysis get it checked.
+      - name: 'PHP static analysis'
+        run: |
+          if jq -e '.scripts.phpstan' composer.json > /dev/null; then
+            composer phpstan
+          fi
+
       - name: 'Test JS units'
         run: 'npm run-script --if-present test:unit -- --passWithNoTests'
 
