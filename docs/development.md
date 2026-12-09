@@ -5,6 +5,7 @@
 * Node.js and npm (each plugin pins its version in `plugins/<slug>/.nvmrc`).
 * PHP and Composer.
 * Docker, for `wp-env`.
+* A my.yoast.com token, for plugins that test against Yoast SEO Premium (below).
 
 ## Working on a plugin
 
@@ -32,6 +33,32 @@ npm run lint:css
 
 The `--env-cwd` path ends in the directory name. wp-env names the plugin folder after the directory, which is why plugin directories are named exactly after the plugin slug.
 
+## Plugins the tests run against
+
+The WordPress plugins a plugin integrates with, such as Yoast SEO, are development dependencies in its `composer.json`. They are installed into `vendor/` and loaded into the test sites by `.wp-env.json`.
+
+* **Version ranges.** Each one is allowed from the oldest version the plugin supports up to the newest version it has been tested with. CI tests the lowest, the locked and the highest versions in that range, so raising the oldest supported version is a deliberate change to the plugin's requirements.
+* **Same source everywhere.** Yoast SEO comes from Packagist as `yoast/wordpress-seo` in every plugin. Its premium add-ons require that package, so the WPackagist copy cannot be used next to them.
+* **Premium plugins** come from my.yoast.com. Give Composer a token before installing:
+
+  ```sh
+  composer config --global http-basic.my.yoast.com token <your-token>
+  ```
+
+  CI uses the `MYYOAST_TOKEN` secret. It must exist both as an Actions secret and as a Dependabot secret, because Dependabot's pull requests cannot read Actions secrets.
+
+## Dependency updates
+
+Dependabot opens a weekly pull request per package manager with all development tooling, for all plugins at once. Plugins the tests run against stay out of it, because moving them changes what is tested: Yoast SEO and its premium add-ons are updated together in one pull request, and other plugins each get their own. Plugins from this repository are never updated by Dependabot; they are always tested at their current state.
+
+## Troubleshooting
+
+**A test site does not start, or a required plugin stays inactive.** WP-CLI can run plugin commands as if they were dashboard requests. Plugins that redirect or check their own installation on such requests then end the command early or deactivate themselves. Every plugin's `.wp-env.json` maps the shared `tools/wp-env/wp-cli.yml`, which runs WP-CLI outside the dashboard. Keep that mapping in every plugin, including new ones.
+
+**Yoast SEO only works once the tested plugin is active.** Packages installed with Composer, such as Yoast SEO from Packagist and the plugins in this repository, have no autoloader of their own; the Composer project provides it. On the test sites that is the tested plugin's development autoloader, which WordPress loads before Yoast SEO. Sites are not affected: the WordPress.org build of Yoast SEO and the release ZIPs of these plugins bundle their own autoloader.
+
+**wp-env hides the output of its lifecycle scripts.** It only shows it when a script fails, and only what was written to stderr.
+
 ## Building a plugin
 
 ```sh
@@ -54,7 +81,7 @@ The build stops when the result would reach sites broken or with an inconsistent
 
 1. **Affected plugins** – `tools/changed-plugins.mjs` lists the plugins changed since the base commit, plus plugins that depend on them (from `composer.json`). A change outside `plugins/` affects every plugin.
 2. **Quality Control** (per affected plugin) – lint, coding standards, build, `tools/build-plugin.mjs`; uploads the ZIP and the distribution tree as artifacts.
-3. **PHPUnit** (per affected plugin × PHP/WordPress versions) – runs the plugin's tests in wp-env.
+3. **Tests** (per affected plugin × PHP, WordPress and dependency versions) – runs the plugin's tests in wp-env, with the lowest, the locked or the highest allowed dependencies.
 
 CI never publishes or releases anything.
 
