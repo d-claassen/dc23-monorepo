@@ -4,5 +4,8 @@
 	"plugins": [
 		"./vendor/yoast/wordpress-seo",
 		"."
-	]
+	],
+	"mappings": {
+		"wp-cli.yml": "../../tools/wp-env/wp-cli.yml"
+	}
 }
