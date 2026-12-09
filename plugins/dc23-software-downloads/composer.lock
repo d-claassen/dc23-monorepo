@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "68bf6178244e05a94c8dea462a041ca5",
+    "content-hash": "d441dc8a00b3aef4d4148ff831825627",
     "packages": [],
     "packages-dev": [
         {
@@ -3859,22 +3859,22 @@
         },
         {
             "name": "yoast/wordpress-seo-premium",
-            "version": "26.5",
+            "version": "26.9",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Yoast-dist/wordpress-seo-premium.git",
-                "reference": "de9bbac7ce168d5005c7a2e5359fa1cb7caf55d1"
+                "reference": "5797ca1cbcef14b366ce39d8f3bafd534019eaff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-de9bbac7ce168d5005c7a2e5359fa1cb7caf55d1-zip-617c6b.zip",
-                "reference": "de9bbac7ce168d5005c7a2e5359fa1cb7caf55d1",
-                "shasum": "8ae5bb5796bff8e53dc17eff1a1f94e88f95fde0"
+                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-5797ca1cbcef14b366ce39d8f3bafd534019eaff-zip-aee3b7.zip",
+                "reference": "5797ca1cbcef14b366ce39d8f3bafd534019eaff",
+                "shasum": "8ed011ef668828fac0925b1a17a48bce9df64417"
             },
             "require": {
                 "ext-filter": "*",
                 "php": "^7.4 || ^8.0",
-                "yoast/wordpress-seo": "^26.5"
+                "yoast/wordpress-seo": "^26.9"
             },
             "require-dev": {
                 "wp-cli/i18n-command": "^2.6",
@@ -3927,7 +3927,7 @@
                     "Yoast\\WP\\SEO\\Premium\\Config\\Composer\\Actions::check_coding_standards"
                 ],
                 "check-cs-thresholds": [
-                    "@putenv YOASTCS_THRESHOLD_ERRORS=622",
+                    "@putenv YOASTCS_THRESHOLD_ERRORS=613",
                     "@putenv YOASTCS_THRESHOLD_WARNINGS=72",
                     "Yoast\\WP\\SEO\\Premium\\Config\\Composer\\Actions::check_cs_thresholds"
                 ],
@@ -4014,7 +4014,7 @@
                 "source": "https://github.com/Yoast/wordpress-seo-premium",
                 "security": "https://yoast.com/security-program/"
             },
-            "time": "2025-12-02T11:05:11+00:00"
+            "time": "2026-02-03T10:17:01+00:00"
         },
         {
             "name": "yoast/yoastcs",
