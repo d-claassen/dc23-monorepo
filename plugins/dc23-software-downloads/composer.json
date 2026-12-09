@@ -96,6 +96,9 @@
 		],
 		"test": [
 			"@php ./vendor/bin/phpunit --process-isolation"
+		],
+		"phpstan": [
+			"@php ./vendor/bin/phpstan analyse --no-progress --memory-limit=1G"
 		]
 	},
 	"suggest": {
