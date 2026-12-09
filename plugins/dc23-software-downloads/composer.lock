@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0880bcf2931bdf5d8a5396acc0bc9544",
+    "content-hash": "17f38694bf5850300cedb76a3da73ffd",
     "packages": [],
     "packages-dev": [
         {
@@ -3779,16 +3779,16 @@
         },
         {
             "name": "yoast/wordpress-seo",
-            "version": "26.9",
+            "version": "29.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Yoast-dist/wordpress-seo.git",
-                "reference": "ed942b5b283ed470d3c87ef046f96f42820c0e9b"
+                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Yoast-dist/wordpress-seo/zipball/ed942b5b283ed470d3c87ef046f96f42820c0e9b",
-                "reference": "ed942b5b283ed470d3c87ef046f96f42820c0e9b",
+                "url": "https://api.github.com/repos/Yoast-dist/wordpress-seo/zipball/6295cf25647e808c1412e31f332a0f93a0c8def1",
+                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1",
                 "shasum": ""
             },
             "require": {
@@ -3797,16 +3797,18 @@
                 "php": "^7.4 || ^8.0"
             },
             "require-dev": {
-                "guzzlehttp/guzzle": "7.10.0",
+                "guzzlehttp/guzzle": "7.15.2",
                 "humbug/php-scoper": "^0.13.4",
                 "league/oauth2-client": "2.9.0",
                 "psr/container": "1.1.1",
                 "psr/log": "^1.0",
-                "symfony/config": "^5.4.46",
+                "symfony/config": "^5.4.56",
                 "symfony/dependency-injection": "^5.4.48",
+                "wpackagist-plugin/easy-digital-downloads": "dev-trunk",
                 "wpackagist-plugin/google-site-kit": "dev-trunk",
-                "yoast/wp-test-utils": "^1.2",
-                "yoast/yoastcs": "^3.2.0"
+                "wpackagist-plugin/woocommerce": "dev-trunk",
+                "yoast/wp-test-utils": "^1.2.1",
+                "yoast/yoastcs": "^3.4.3"
             },
             "suggest": {
                 "ext-bcmath": "For more accurate calculations",
@@ -3818,7 +3820,9 @@
             "extra": {
                 "installer-paths": {
                     "vendor/{$name}": [
-                        "wpackagist-plugin/google-site-kit"
+                        "wpackagist-plugin/easy-digital-downloads",
+                        "wpackagist-plugin/google-site-kit",
+                        "wpackagist-plugin/woocommerce"
                     ]
                 }
             },
@@ -3855,31 +3859,31 @@
                 "source": "https://github.com/Yoast/wordpress-seo",
                 "wiki": "https://github.com/Yoast/wordpress-seo/wiki"
             },
-            "time": "2026-02-03T09:41:36+00:00"
+            "time": "2026-12-02T06:25:09+00:00"
         },
         {
             "name": "yoast/wordpress-seo-premium",
-            "version": "26.9",
+            "version": "29.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Yoast-dist/wordpress-seo-premium.git",
-                "reference": "5797ca1cbcef14b366ce39d8f3bafd534019eaff"
+                "reference": "d95c864cc673452947742fbbbcb183d00ef5b4d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-5797ca1cbcef14b366ce39d8f3bafd534019eaff-zip-aee3b7.zip",
-                "reference": "5797ca1cbcef14b366ce39d8f3bafd534019eaff",
-                "shasum": "8ed011ef668828fac0925b1a17a48bce9df64417"
+                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-d95c864cc673452947742fbbbcb183d00ef5b4d5-zip-df965b.zip",
+                "reference": "d95c864cc673452947742fbbbcb183d00ef5b4d5",
+                "shasum": "0604d7c059f5c6cd856b121d5eed39e96b9b530c"
             },
             "require": {
                 "ext-filter": "*",
                 "php": "^7.4 || ^8.0",
-                "yoast/wordpress-seo": "^26.9"
+                "yoast/wordpress-seo": "^29.0"
             },
             "require-dev": {
-                "wp-cli/i18n-command": "^2.6",
-                "yoast/wp-test-utils": "^1.2",
-                "yoast/yoastcs": "^3.1.0"
+                "wp-cli/i18n-command": "^2.6.6",
+                "yoast/wp-test-utils": "^1.2.1",
+                "yoast/yoastcs": "^3.4.3"
             },
             "type": "wordpress-plugin",
             "extra": {
@@ -3927,8 +3931,8 @@
                     "Yoast\\WP\\SEO\\Premium\\Config\\Composer\\Actions::check_coding_standards"
                 ],
                 "check-cs-thresholds": [
-                    "@putenv YOASTCS_THRESHOLD_ERRORS=613",
-                    "@putenv YOASTCS_THRESHOLD_WARNINGS=72",
+                    "@putenv YOASTCS_THRESHOLD_ERRORS=618",
+                    "@putenv YOASTCS_THRESHOLD_WARNINGS=73",
                     "Yoast\\WP\\SEO\\Premium\\Config\\Composer\\Actions::check_cs_thresholds"
                 ],
                 "check-cs": [
@@ -3939,7 +3943,7 @@
                     "composer check-cs"
                 ],
                 "check-cs-warnings": [
-                    "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs"
+                    "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs --runtime-set testVersion 7.4-"
                 ],
                 "check-staged-cs": [
                     "@check-cs-warnings --filter=GitStaged"
@@ -3968,6 +3972,15 @@
                 "integration-coverage": [
                     "@coverage-wp"
                 ],
+                "test-wp-env": [
+                    "config/scripts/run-wp-env-tests.sh"
+                ],
+                "coverage-wp-env": [
+                    "config/scripts/run-wp-env-tests.sh --coverage"
+                ],
+                "wp-env:stop": [
+                    "npx wp-env stop"
+                ],
                 "compile-di": [
                     "rm -f ./src/generated/container.php",
                     "rm -f ./src/generated/container.php.meta",
@@ -3979,6 +3992,7 @@
                     "composer compile-di"
                 ],
                 "i18n-free-js": [
+                    "@putenv XDEBUG_MODE=off",
                     "wp i18n make-pot . languages/yoastseo.pot --include=\"node_modules/yoastseo/src\" --allow-root",
                     "wp i18n make-pot . languages/ai-frontend.pot --include=\"node_modules/@yoast/ai-frontend/dist\" --domain=\"wordpress-seo-premium\" --merge=\"languages/yoastseo.pot\" --allow-root",
                     "wp i18n make-pot . languages/free-js.pot --include=\"node_modules/@yoast/social-metadata-previews/src\" --domain=\"wordpress-seo\" --merge=\"languages/ai-frontend.pot\" --allow-root",
@@ -3986,10 +4000,12 @@
                     "rm languages/ai-frontend.pot"
                 ],
                 "i18n-js": [
+                    "@putenv XDEBUG_MODE=off",
                     "wp i18n make-pot . languages/wordpress-seo-premiumjs.pot --skip-php --exclude=\"assets/js/dist\" --merge=\"languages/free-js.pot\" --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/yoast/wordpress-seo-premium/issues\"}' --allow-root",
                     "rm languages/free-js.pot"
                 ],
                 "i18n-php": [
+                    "@putenv XDEBUG_MODE=off",
                     "wp i18n make-pot . languages/wordpress-seo-premium.pot --skip-js --exclude=\"artifact/*\" --merge=\"languages/wordpress-seo-premiumjs.pot\" --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/yoast/wordpress-seo-premium/issues\"}' --allow-root"
                 ]
             },
@@ -4014,7 +4030,7 @@
                 "source": "https://github.com/Yoast/wordpress-seo-premium",
                 "security": "https://yoast.com/security-program/"
             },
-            "time": "2026-02-03T10:17:01+00:00"
+            "time": "2026-12-02T12:34:56+00:00"
         },
         {
             "name": "yoast/yoastcs",
