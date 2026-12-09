@@ -15,18 +15,12 @@
         "php": ">=8.2"
     },
     "require-dev": {
-        "wpackagist-plugin/wordpress-seo": ">=24.0,<=29.1",
+        "yoast/wordpress-seo": ">=24.0,<=29.1",
         "yoast/yoastcs": "^3.1",
         "composer/installers": "^2.0",
         "phpunit/phpunit": "^11.5",
         "yoast/phpunit-polyfills": "^4.0"
     },
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://wpackagist.org"
-        }
-    ],
     "config": {
         "allow-plugins": {
             "composer/installers": true,
@@ -37,8 +31,8 @@
     },
     "extra": {
         "installer-paths": {
-            "vendor/wpackagist/{$name}/": [
-                "type:wordpress-plugin"
+            "vendor/yoast/{$name}/": [
+                "yoast/wordpress-seo"
             ]
         }
     },
