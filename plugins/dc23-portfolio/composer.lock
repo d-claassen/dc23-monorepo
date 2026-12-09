@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c173154600864fbba9b8d89929381f1b",
+    "content-hash": "1771552e8cdb74bc543b0813f6eef6e1",
     "packages": [],
     "packages-dev": [
         {
@@ -2947,24 +2947,6 @@
             "time": "2026-07-27T11:53:23+00:00"
         },
         {
-            "name": "wpackagist-plugin/wordpress-seo",
-            "version": "29.0",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/wordpress-seo/",
-                "reference": "tags/29.0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.29.0.zip"
-            },
-            "require": {
-                "composer/installers": "^1.0 || ^2.0"
-            },
-            "type": "wordpress-plugin",
-            "homepage": "https://wordpress.org/plugins/wordpress-seo/"
-        },
-        {
             "name": "yoast/phpunit-polyfills",
             "version": "4.0.0",
             "source": {
@@ -3026,6 +3008,90 @@
                 "source": "https://github.com/Yoast/PHPUnit-Polyfills"
             },
             "time": "2025-02-09T18:58:54+00:00"
+        },
+        {
+            "name": "yoast/wordpress-seo",
+            "version": "29.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Yoast-dist/wordpress-seo.git",
+                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Yoast-dist/wordpress-seo/zipball/6295cf25647e808c1412e31f332a0f93a0c8def1",
+                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1",
+                "shasum": ""
+            },
+            "require": {
+                "composer/installers": "^1.12 || ^2.0",
+                "ext-filter": "*",
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "guzzlehttp/guzzle": "7.15.2",
+                "humbug/php-scoper": "^0.13.4",
+                "league/oauth2-client": "2.9.0",
+                "psr/container": "1.1.1",
+                "psr/log": "^1.0",
+                "symfony/config": "^5.4.56",
+                "symfony/dependency-injection": "^5.4.48",
+                "wpackagist-plugin/easy-digital-downloads": "dev-trunk",
+                "wpackagist-plugin/google-site-kit": "dev-trunk",
+                "wpackagist-plugin/woocommerce": "dev-trunk",
+                "yoast/wp-test-utils": "^1.2.1",
+                "yoast/yoastcs": "^3.4.3"
+            },
+            "suggest": {
+                "ext-bcmath": "For more accurate calculations",
+                "ext-dom": "Improves image sitemap",
+                "ext-libxml": "Improves image sitemap",
+                "ext-mbstring": "For cyrillic support"
+            },
+            "type": "wordpress-plugin",
+            "extra": {
+                "installer-paths": {
+                    "vendor/{$name}": [
+                        "wpackagist-plugin/easy-digital-downloads",
+                        "wpackagist-plugin/google-site-kit",
+                        "wpackagist-plugin/woocommerce"
+                    ]
+                }
+            },
+            "autoload": {
+                "classmap": [
+                    "admin/",
+                    "inc/",
+                    "vendor_prefixed/",
+                    "src/",
+                    "lib/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Team Yoast",
+                    "email": "support@yoast.com",
+                    "homepage": "https://yoa.st/1--"
+                }
+            ],
+            "description": "Improve your WordPress SEO: Write better content and have a fully optimized WordPress site using the Yoast SEO plugin.",
+            "homepage": "https://yoa.st/1ui",
+            "keywords": [
+                "seo",
+                "wordpress"
+            ],
+            "support": {
+                "forum": "https://wordpress.org/support/plugin/wordpress-seo",
+                "issues": "https://github.com/Yoast/wordpress-seo/issues",
+                "security": "https://yoast.com/security-program/",
+                "source": "https://github.com/Yoast/wordpress-seo",
+                "wiki": "https://github.com/Yoast/wordpress-seo/wiki"
+            },
+            "time": "2026-12-02T06:25:09+00:00"
         },
         {
             "name": "yoast/yoastcs",
@@ -3096,5 +3162,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }

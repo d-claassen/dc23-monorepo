@@ -59,7 +59,6 @@ updates:
     groups:
       yoast-seo:
         patterns:
-          - "wpackagist-plugin/wordpress-seo"
           - "yoast/wordpress-seo"
           - "yoast/wordpress-seo-premium"
       tooling:
