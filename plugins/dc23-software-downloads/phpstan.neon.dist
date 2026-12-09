@@ -2,3 +2,8 @@ parameters:
   level: 2
   paths:
     - src/
+  # Plugins this one extends do not autoload everything it uses.
+  scanDirectories:
+    - vendor/wpackagist/easy-digital-downloads/
+  scanFiles:
+    - vendor/yoast/wordpress-seo/src/functions.php

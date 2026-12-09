@@ -27,6 +27,7 @@ npm run wp-env run -- --env-cwd=wp-content/plugins/<slug> tests-wordpress compos
 npm run test:e2e         # Playwright, where the plugin has specs
 composer phplint
 composer phpcs
+composer phpstan         # where the plugin configures PHPStan
 npm run lint:js
 npm run lint:css
 ```
@@ -85,7 +86,7 @@ The build stops when the result would reach sites broken or with an inconsistent
 
 CI never publishes or releases anything.
 
-The workflows expect each plugin to provide these scripts: `composer phplint`, `composer phpcs`, `composer test`, and `npm run build`, `lint:pkg-json`, `lint:js`, `lint:css`, `packages-update`, `wp-env`.
+The workflows expect each plugin to provide these scripts: `composer phplint`, `composer phpcs`, `composer test`, optionally `composer phpstan`, and `npm run build`, `lint:pkg-json`, `lint:js`, `lint:css`, `packages-update`, `wp-env`.
 
 ## Adding blocks
 
