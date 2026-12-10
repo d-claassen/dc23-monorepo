@@ -274,3 +274,53 @@ jobs:
         with:
           name: 'test-results-${{ matrix.plugin }}-wp${{ matrix.env.wp }}-php${{ matrix.env.php }}-${{ matrix.env.deps }}'
           path: 'plugins/${{ matrix.plugin }}/artifacts'
+
+  # The plugins as a site runs them: all of them at once, as their releases deliver them.
+  together:
+    name: 'Plugins together'
+    needs: affected
+    if: ${{ needs.affected.outputs.plugins != '[]' && ! inputs.plugins }}
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: suite
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 'Setup PHP'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: 'Validate composer.json and composer.lock'
+        run: 'composer validate --no-check-publish'
+
+      - name: 'Build the plugins'
+        run: node install-plugins.mjs --rebuild
+
+      - name: 'Composer install'
+        uses: ramsey/composer-install@v4
+        with:
+          working-directory: suite
+          composer-options: '--prefer-dist'
+
+      - name: 'NPM install'
+        run: npm ci
+
+      - name: Install WordPress and start the server
+        run: npm run wp-env start || npm run wp-env start
+
+      - name: 'Test the plugins together'
+        run: npm test
+
+      - name: 'PHP log'
+        if: ${{ failure() }}
+        run: npm run wp-env run -- cli cat wp-content/debug.log || true

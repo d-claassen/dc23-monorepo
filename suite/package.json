@@ -1,0 +1,16 @@
+{
+	"name": "dc23-suite",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Tests the DC23 plugins together, as a site runs them.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"plugins": "node install-plugins.mjs",
+		"wp-env": "wp-env",
+		"test": "playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.65.2",
+		"@wordpress/env": "^12.3.0"
+	}
+}
