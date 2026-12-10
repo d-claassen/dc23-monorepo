@@ -60,6 +60,21 @@ Dependabot opens a weekly pull request per package manager with all development 
 
 **wp-env hides the output of its lifecycle scripts.** It only shows it when a script fails, and only what was written to stderr.
 
+## Testing the plugins together
+
+`suite/` runs all plugins on one site, as their release ZIPs deliver them, next to the plugins they integrate with and a default theme. It checks what visitors and search engines get: pages load without PHP problems caused by these plugins, the structured data on each kind of page holds together, and the blocks show their content.
+
+```sh
+cd suite
+composer install
+npm ci
+npm run plugins          # installs the release ZIPs, building plugins that have none yet
+npm run wp-env start     # http://localhost:8890
+npm test
+```
+
+Run `npm run plugins -- --rebuild` after changing a plugin. Without a my.yoast.com token, leave Yoast SEO Premium out with a `.wp-env.override.json` that lists the other plugins.
+
 ## Building a plugin
 
 ```sh
@@ -83,6 +98,7 @@ The build stops when the result would reach sites broken or with an inconsistent
 1. **Affected plugins** – `tools/changed-plugins.mjs` lists the plugins changed since the base commit, plus plugins that depend on them (from `composer.json`). A change outside `plugins/` affects every plugin.
 2. **Quality Control** (per affected plugin) – lint, coding standards, build, `tools/build-plugin.mjs`; uploads the ZIP and the distribution tree as artifacts.
 3. **Tests** (per affected plugin × PHP, WordPress and dependency versions) – runs the plugin's tests in wp-env, with the lowest, the locked or the highest allowed dependencies.
+4. **Plugins together** (when any plugin is affected) – builds every plugin and runs `suite/` against them.
 
 CI never publishes or releases anything.
 

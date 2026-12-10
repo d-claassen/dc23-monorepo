@@ -27,6 +27,7 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
+      - "/suite"
     schedule:
       interval: "weekly"
     assignees:
@@ -43,6 +44,7 @@ updates:
       - "/plugins/dc23-reading-time"
       - "/plugins/dc23-software-downloads"
       - "/plugins/dc23-tea"
+      - "/suite"
     schedule:
       interval: "weekly"
     assignees:

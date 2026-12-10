@@ -1,0 +1,6 @@
+/vendor/
+/node_modules/
+/plugins/
+/test-results/
+/playwright-report/
+.wp-env.override.json

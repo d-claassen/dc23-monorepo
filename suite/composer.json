@@ -1,0 +1,53 @@
+{
+	"name": "d-claassen/dc23-suite",
+	"description": "The plugins the DC23 plugins run alongside, for testing them together.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"composer/installers": "^2.0",
+		"yoast/wordpress-seo": "*",
+		"yoast/wordpress-seo-premium": "*",
+		"wpackagist-plugin/easy-digital-downloads": "*",
+		"wpackagist-plugin/the-events-calendar": "*"
+	},
+	"repositories": {
+		"wpackagist": {
+			"type": "composer",
+			"url": "https://wpackagist.org",
+			"only": [
+				"wpackagist-plugin/*"
+			]
+		},
+		"my-yoast": {
+			"type": "composer",
+			"url": "https://my.yoast.com/packages/",
+			"only": [
+				"yoast/wordpress-seo-premium"
+			]
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"composer/installers": true
+		}
+	},
+	"extra": {
+		"installer-paths": {
+			"vendor/plugins/{$name}/": [
+				"type:wordpress-plugin"
+			]
+		}
+	},
+	"scripts": {
+		"post-install-cmd": [
+			"@yoast-autoloaders"
+		],
+		"post-update-cmd": [
+			"@yoast-autoloaders"
+		],
+		"yoast-autoloaders": [
+			"@composer dump-autoload --no-dev --no-scripts --working-dir=vendor/plugins/wordpress-seo",
+			"@composer dump-autoload --no-dev --no-scripts --working-dir=vendor/plugins/wordpress-seo-premium"
+		]
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.4",
+	"port": 8890,
+	"testsEnvironment": false,
+	"plugins": [
+		"./vendor/plugins/wordpress-seo",
+		"./vendor/plugins/wordpress-seo-premium",
+		"./vendor/plugins/easy-digital-downloads",
+		"./vendor/plugins/the-events-calendar",
+		"./plugins/dc23-excessive-schema",
+		"./plugins/dc23-portfolio",
+		"./plugins/dc23-reading-time",
+		"./plugins/dc23-software-downloads",
+		"./plugins/dc23-tea"
+	],
+	"config": {
+		"WP_ENVIRONMENT_TYPE": "production",
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false,
+		"SCRIPT_DEBUG": false
+	},
+	"mappings": {
+		"wp-cli.yml": "../tools/wp-env/wp-cli.yml",
+		"wp-content/dc23-suite": "./seed"
+	}
+}
