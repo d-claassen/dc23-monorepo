@@ -239,4 +239,6 @@ $pages = [
 	'event archive'            => tribe_get_events_link(),
 ];
 update_option( 'dc23_suite_pages', $pages );
+// Marks where the PHP log begins, and proves to the tests that it is written.
+error_log( 'DC23 suite: seeded ' . count( $pages ) . ' pages.' );
 echo wp_json_encode( $pages );

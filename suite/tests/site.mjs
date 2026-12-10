@@ -28,7 +28,11 @@ export function configuredPlugins() {
 
 async function readLog( request ) {
 	const response = await request.get( '/wp-content/debug.log' );
-	return response.ok() ? await response.text() : '';
+	// Seeding always logs, so a missing log means PHP messages would go unseen.
+	if ( ! response.ok() ) {
+		throw new Error( `The PHP log cannot be read: ${ response.status() }` );
+	}
+	return await response.text();
 }
 
 /** Marks where the PHP log is now, to read only what is logged after it. */
