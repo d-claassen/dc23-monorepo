@@ -7,7 +7,7 @@
  *
  * @wordpress-plugin
  * Plugin Name: DC23 Reading Time
- * Version: 0.6.0
+ * Version: 0.6.1
  * Description: Add more features related to reading time in your WordPress website.
  * Requires at least: 6.8
  * Requires PHP: 8.2
