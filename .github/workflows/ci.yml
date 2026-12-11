@@ -171,9 +171,9 @@ jobs:
         plugin: ${{ fromJSON( needs.affected.outputs.plugins ) }}
         env:
           # Stable PHP, WP, and deps.
-          - { php: '8.3', wp: '7.1', deps: 'locked' }
-          - { php: '8.4', wp: '7.1', deps: 'locked', coverage: true }
-          - { php: '8.5', wp: '7.1', deps: 'locked' }
+          - { php: '8.3', wp: '7.2', deps: 'locked' }
+          - { php: '8.4', wp: '7.2', deps: 'locked', coverage: true }
+          - { php: '8.5', wp: '7.2', deps: 'locked' }
           # Lowest PHP, WP, and deps.
           - { php: '8.2', wp: '6.8', deps: 'lowest' }
           # Unstable latest PHP and WP.
