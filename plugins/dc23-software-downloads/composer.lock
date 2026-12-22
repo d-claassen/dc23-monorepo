@@ -251,16 +251,16 @@
         },
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -268,12 +268,12 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
             "type": "composer-plugin",
             "extra": {
@@ -300,7 +300,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -377,7 +376,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -387,13 +386,9 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "d-claassen/dc23-excessive-schema",
@@ -3807,16 +3802,16 @@
         },
         {
             "name": "yoast/wordpress-seo",
-            "version": "29.0",
+            "version": "29.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Yoast-dist/wordpress-seo.git",
-                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1"
+                "reference": "ebda157d6fc11e8540e63b68661821e8b71dda84"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Yoast-dist/wordpress-seo/zipball/6295cf25647e808c1412e31f332a0f93a0c8def1",
-                "reference": "6295cf25647e808c1412e31f332a0f93a0c8def1",
+                "url": "https://api.github.com/repos/Yoast-dist/wordpress-seo/zipball/ebda157d6fc11e8540e63b68661821e8b71dda84",
+                "reference": "ebda157d6fc11e8540e63b68661821e8b71dda84",
                 "shasum": ""
             },
             "require": {
@@ -3887,26 +3882,26 @@
                 "source": "https://github.com/Yoast/wordpress-seo",
                 "wiki": "https://github.com/Yoast/wordpress-seo/wiki"
             },
-            "time": "2026-12-02T06:25:09+00:00"
+            "time": "2026-12-14T09:03:54+00:00"
         },
         {
             "name": "yoast/wordpress-seo-premium",
-            "version": "29.0",
+            "version": "29.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Yoast-dist/wordpress-seo-premium.git",
-                "reference": "d95c864cc673452947742fbbbcb183d00ef5b4d5"
+                "reference": "98e4b5492363fc159f6ffcee3aca0b5bbc88db37"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-d95c864cc673452947742fbbbcb183d00ef5b4d5-zip-df965b.zip",
-                "reference": "d95c864cc673452947742fbbbcb183d00ef5b4d5",
-                "shasum": "0604d7c059f5c6cd856b121d5eed39e96b9b530c"
+                "url": "https://my.yoast.com/packages/dist/yoast/wordpress-seo-premium/yoast-wordpress-seo-premium-98e4b5492363fc159f6ffcee3aca0b5bbc88db37-zip-20bb1d.zip",
+                "reference": "98e4b5492363fc159f6ffcee3aca0b5bbc88db37",
+                "shasum": "81d1ec4cbe056aee2dade7749c57f1c33bcf8c7e"
             },
             "require": {
                 "ext-filter": "*",
                 "php": "^7.4 || ^8.0",
-                "yoast/wordpress-seo": "^29.0"
+                "yoast/wordpress-seo": "^29.1"
             },
             "require-dev": {
                 "wp-cli/i18n-command": "^2.6.6",
@@ -4058,7 +4053,7 @@
                 "source": "https://github.com/Yoast/wordpress-seo-premium",
                 "security": "https://yoast.com/security-program/"
             },
-            "time": "2026-12-02T12:34:56+00:00"
+            "time": "2026-12-14T15:07:36+00:00"
         },
         {
             "name": "yoast/yoastcs",
@@ -4135,5 +4130,5 @@
     "platform-overrides": {
         "php": "8.2.14"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
