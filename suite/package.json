@@ -10,7 +10,7 @@
 		"test": "playwright test"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.2",
-		"@wordpress/env": "^12.3.0"
+		"@playwright/test": "^1.66.1",
+		"@wordpress/env": "^12.4.1"
 	}
 }
